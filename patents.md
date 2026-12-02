@@ -115,11 +115,6 @@ This page highlights the publicly available patents and applications associated 
     <span class="patent-title">Systems and methods for configuring a target domestic appliance</span>
     <span class="patent-year">2026</span>
   </a>
-  <a class="patent-card" href="https://patents.google.com/patent/US20220120006A1/en?oq=US20220120006A1" target="_blank" rel="noopener">
-    <span class="patent-num">US20220120006A1</span>
-    <span class="patent-title">Machine appliance and a method for preventing an oversuds condition</span>
-    <span class="patent-year">2022</span>
-  </a>
 </div>
 
 <div class="patent-footer">
