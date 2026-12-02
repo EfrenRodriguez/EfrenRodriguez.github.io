@@ -26,6 +26,15 @@ REPO_DIR = Path(__file__).parent.parent
 NOTIFY_EMAIL = "efren.rodriguezmunoz@gmail.com"
 BASE_BRANCH = "master"
 
+# Patent numbers to never add — abandoned applications or application-stage
+# duplicates whose granted version is already listed on the site.
+# Add entries here whenever a "granted" patent supersedes a listed application.
+SKIP_NUMBERS = {
+    "US20220120006A1",  # Abandoned — oversuds condition
+    "US20230392315A1",  # Application superseded by granted US12258696B2
+    "US20230399791A1",  # Application superseded by granted US11891750B2
+}
+
 
 # ---------------------------------------------------------------------------
 # Scraping
@@ -85,10 +94,18 @@ def _parse_patent_text(text):
 # patents.md helpers
 # ---------------------------------------------------------------------------
 
-def get_site_patent_numbers():
-    """Return the set of patent numbers already in patents.md."""
+def _normalize_title(title):
+    """Lowercase and strip punctuation for fuzzy title comparison."""
+    return re.sub(r"[^a-z0-9 ]", "", title.lower()).strip()
+
+
+def get_site_patents():
+    """Return (set of patent numbers, set of normalized titles) from patents.md."""
     content = PATENTS_FILE.read_text()
-    return set(re.findall(r"/patent/([^/]+)/en", content))
+    nums = set(re.findall(r"/patent/([^/]+)/en", content))
+    raw_titles = re.findall(r'<span class="patent-title">([^<]+)</span>', content)
+    titles = {_normalize_title(t) for t in raw_titles}
+    return nums, titles
 
 
 def insert_patent_card(content, section_header, patent):
@@ -212,8 +229,13 @@ def main():
 
     print(f"Google Patents returned {len(google_patents)} entries.")
 
-    site_nums = get_site_patent_numbers()
-    new_patents = [p for p in google_patents if p["num"] not in site_nums]
+    site_nums, site_titles = get_site_patents()
+    new_patents = [
+        p for p in google_patents
+        if p["num"] not in site_nums                          # number not on site
+        and p["num"] not in SKIP_NUMBERS                     # not explicitly excluded
+        and _normalize_title(p["title"]) not in site_titles  # title not already there (catches application→granted transitions)
+    ]
 
     if not new_patents:
         print("No new patents. Site is up to date.")
