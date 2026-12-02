@@ -12,7 +12,7 @@ Across 15+ years in embedded systems and connected consumer appliances, I have c
     <span class="stat-label">Granted Patents</span>
   </div>
   <div class="stat-card">
-    <span class="stat-number">4</span>
+    <span class="stat-number">5</span>
     <span class="stat-label">Under Evaluation</span>
   </div>
   <div class="stat-card">
