@@ -12,7 +12,7 @@ Across 15+ years in embedded systems and connected consumer appliances, I have c
     <span class="stat-label">Granted Patents</span>
   </div>
   <div class="stat-card">
-    <span class="stat-number">5</span>
+    <span class="stat-number">8</span>
     <span class="stat-label">Under Evaluation</span>
   </div>
   <div class="stat-card">
@@ -114,6 +114,21 @@ This page highlights the publicly available patents and applications associated 
     <span class="patent-num">US20260265979A1</span>
     <span class="patent-title">Systems and methods for configuring a target domestic appliance</span>
     <span class="patent-year">2026</span>
+  </a>
+  <a class="patent-card" href="https://patents.google.com/patent/US20230392315A1/en?oq=US20230392315A1" target="_blank" rel="noopener">
+    <span class="patent-num">US20230392315A1</span>
+    <span class="patent-title">Laundry treatment appliance and method of identifying a laundry treatment …</span>
+    <span class="patent-year">2023</span>
+  </a>
+  <a class="patent-card" href="https://patents.google.com/patent/US20230399791A1/en?oq=US20230399791A1" target="_blank" rel="noopener">
+    <span class="patent-num">US20230399791A1</span>
+    <span class="patent-title">Dryer appliance and methods for additive dispensing</span>
+    <span class="patent-year">2023</span>
+  </a>
+  <a class="patent-card" href="https://patents.google.com/patent/US20220120006A1/en?oq=US20220120006A1" target="_blank" rel="noopener">
+    <span class="patent-num">US20220120006A1</span>
+    <span class="patent-title">Machine appliance and a method for preventing an oversuds condition</span>
+    <span class="patent-year">2022</span>
   </a>
 </div>
 
